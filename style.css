@@ -1,0 +1,226 @@
+/* Mobile-first responsive design. Pastel colors, cute fonts. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe6f2, #e6f7ff); /* Soft pastel gradient */
+    color: #333;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Scenes: Hidden by default, shown via JS */
+.scene {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+}
+
+.scene.active {
+    display: block;
+}
+
+/* Headers */
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #d63384; /* Cute pink */
+}
+
+@media (min-width: 768px) {
+    h1, h2 {
+        font-size: 3rem;
+    }
+}
+
+/* Buttons */
+.btn {
+    font-size: 1.2rem;
+    padding: 15px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Quicksand', sans-serif;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn.primary {
+    background: linear-gradient(45deg, #ff6b9d, #c44569);
+    color: white;
+}
+
+.btn.secondary {
+    background: #f8f9fa;
+    color: #6c757d;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Confession Scene */
+#sad-char {
+    width: 100px;
+    height: 100px;
+    margin: 10px auto;
+}
+
+@media (min-width: 768px) {
+    #sad-char {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* Surprise Scene */
+.letter-container {
+    position: relative;
+    margin: 50px auto;
+}
+
+#letter {
+    width: 200px;
+    height: 150px;
+    cursor: pointer;
+}
+
+.floating {
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.open-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    color: #d63384;
+}
+
+/* Cinnamoroll Scene */
+.cinnamoroll {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    animation: soft-move 3s ease-in-out infinite;
+}
+
+@keyframes soft-move {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+}
+
+.love-text {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    color: #d63384;
+}
+
+.bubble {
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px 20px;
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* Love Letter Scene */
+.letter-content {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.line {
+    opacity: 0;
+    animation: fade-in 1s ease-in forwards;
+}
+
+.pointing-cinnamoroll {
+    width: 80px;
+    height: 80px;
+    margin: 10px auto;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Scrapbook Scene */
+.scrapbook {
+    background: #fdfdfd; /* Warm cream */
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.character {
+    text-align: center;
+}
+
+.character img {
+    width: 150px;
+    height: 200px;
+}
+
+.details p {
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.emoji {
+    font-size: 1.2rem;
+}
+
+.decorations {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+}
+
+.heart, .sparkle, .arrow {
+    display: inline-block;
+    margin: 5px;
+    animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
